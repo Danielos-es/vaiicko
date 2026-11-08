@@ -76,3 +76,18 @@ input[type="search"] { width: 100%; min-width: 0; padding: 13px 14px; border: 1p
   .book-info h3 { font-size: 1rem; }
   .pagination { gap: 10px; }
 }
+.book-actions,.form-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+.book-actions form { margin:0; }
+.action-link,.delete-button { display:inline-block; padding:9px 13px; border:1px solid #cdd3dc; border-radius:5px; background:white; color:#20242b; text-decoration:none; font:inherit; cursor:pointer; }
+.action-link.primary { background:#151d2e; color:white; border-color:#151d2e; }
+.delete-button { color:#9f2424; }
+.action-link:hover,.delete-button:hover { background:#eef0f4; }
+.action-link.primary:hover { background:#29374e; }
+.book-description { overflow-wrap:anywhere; color:#5e6673; line-height:1.5; }
+.book-form { display:grid; gap:18px; max-width:720px; border:1px solid #d7dce2; border-radius:6px; padding:22px; }
+.book-form label { display:block; margin-bottom:6px; font-weight:600; }
+.book-form input,.book-form textarea { width:100%; min-width:0; padding:11px 12px; border:1px solid #cdd3dc; border-radius:5px; font:inherit; }
+.book-form textarea { resize:vertical; }
+.form-actions .search-button { width:auto; cursor:pointer; }
+.form-errors { padding:12px 16px; margin-bottom:15px; border:1px solid #d69a9a; border-radius:6px; color:#962e2e; }
+@media (max-width:480px) { .book-form { padding:12px; } .form-actions .search-button { width:100%; } }
