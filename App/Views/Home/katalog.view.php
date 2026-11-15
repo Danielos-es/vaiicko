@@ -4,6 +4,7 @@
 /** @var string $genre */
 /** @var string $sort */
 /** @var string[] $genres */
+/** @var array<int,string> $authorNames */
 /** @var \Framework\Support\LinkGenerator $link */
 $e = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 ?>
@@ -48,7 +49,7 @@ $e = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBS
         <div class="cover-placeholder" role="img" aria-label="Zástupná obálka knihy <?= $e($book->title) ?>"><span aria-hidden="true">▤</span><small>Obálka</small></div>
         <div class="book-info">
           <h3><?= $e($book->title) ?></h3>
-          <p class="author"><?= $e($book->author) ?></p>
+          <p class="author"><?= $e($authorNames[$book->authorId] ?? 'Neznámy autor') ?></p>
           <div class="book-meta"><span class="genre-tag"><?= $e($book->genre) ?></span><span><?= $e($book->publishedYear) ?></span></div>
           <?php if ($book->description !== ''): ?><p class="book-description"><?= $e($book->description) ?></p><?php endif; ?>
           <div class="book-actions">
