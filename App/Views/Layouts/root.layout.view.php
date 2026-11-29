@@ -16,6 +16,9 @@ $isAuthors = ($controller === 'author');
   <meta name="description" content="Booklist – objavujte knihy a zdieľajte čitateľské skúsenosti.">
   <title>Booklist – <?= $isCatalog ? 'Katalóg kníh' : ($isBookForm ? 'Správa knihy' : ($isAuthors ? 'Autori' : 'Domov')) ?></title>
   <link rel="stylesheet" href="<?= $link->asset('css/style.css') ?>">
+  <?php if ($isCatalog): ?>
+    <script defer src="<?= $link->asset('js/catalog-live.js') ?>"></script>
+  <?php endif; ?>
 </head>
 <body>
   <div class="page-shell">

@@ -43,9 +43,42 @@ $e = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBS
     <span>Nájdené knihy: <?= count($books) ?></span>
   </div>
   <p><a class="action-link primary" href="<?= $e($link->url('book.create')) ?>">+ Pridať knihu</a></p>
-  <div class="book-list">
+  <section id="live-catalog-tools" class="live-filter-panel" aria-labelledby="live-filters-heading">
+    <h3 id="live-filters-heading">Rýchly filter zobrazených kníh</h3>
+    <p class="live-filter-help">Vyhľadáva a triedi knihy, ktoré sú už načítané nižšie. Hlavný formulár vyššie vyhľadáva v celej databáze.</p>
+    <div class="live-filter-grid">
+      <div class="live-filter-field">
+        <label for="live-search">Názov alebo autor</label>
+        <input id="live-search" type="search" placeholder="Filtrovať bez obnovenia stránky..." autocomplete="off">
+      </div>
+      <div class="live-filter-field">
+        <label for="live-genre">Žáner</label>
+        <select id="live-genre">
+          <option value="">Všetky zobrazené žánre</option>
+          <?php foreach ($genres as $item): ?>
+            <option value="<?= $e($item) ?>"><?= $e($item) ?></option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+      <div class="live-filter-field">
+        <label for="live-sort">Zoradiť zobrazené knihy</label>
+        <select id="live-sort">
+          <option value="original">Pôvodné poradie</option>
+          <option value="title">Názov A–Z</option>
+          <option value="author">Autor A–Z</option>
+          <option value="year-new">Najnovšie vydanie</option>
+          <option value="year-old">Najstaršie vydanie</option>
+        </select>
+      </div>
+    </div>
+    <div class="live-filter-footer">
+      <output id="live-count" aria-live="polite">Zobrazené knihy: <?= count($books) ?> z <?= count($books) ?></output>
+      <button id="live-reset" type="button" disabled>Vymazať rýchly filter</button>
+    </div>
+  </section>
+  <div id="catalog-book-list" class="book-list">
     <?php foreach ($books as $book): ?>
-      <article class="book-card">
+      <article class="book-card" data-year="<?= (int)$book->publishedYear ?>">
         <div class="cover-placeholder" role="img" aria-label="Zástupná obálka knihy <?= $e($book->title) ?>"><span aria-hidden="true">▤</span><small>Obálka</small></div>
         <div class="book-info">
           <h3><?= $e($book->title) ?></h3>
@@ -64,4 +97,5 @@ $e = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBS
     <?php endforeach; ?>
     <?php if (!$books): ?><p>Žiadne knihy nevyhovujú zadaným kritériám.</p><?php endif; ?>
   </div>
+  <p id="live-empty" class="live-empty" hidden>Žiadna zo zobrazených kníh nezodpovedá rýchlemu filtru.</p>
 </section>
