@@ -4,11 +4,18 @@ namespace App\Controllers;
 use App\Models\Author;
 use App\Models\Book;
 use Framework\Core\BaseController;
+use App\Security\Access;
+use App\Security\Csrf;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
 
 class BookController extends BaseController
 {
+    public function authorize(Request $request, string $action): bool
+    {
+        return Access::isAdmin($this->user);
+    }
+
     public function index(Request $request): Response { return $this->redirect($this->url('home.katalog')); }
 
     public function create(Request $request): Response
@@ -25,7 +32,7 @@ class BookController extends BaseController
 
     public function save(Request $request): Response
     {
-        if (!$request->isPost()) return $this->redirect($this->url('home.katalog'));
+        if (!Csrf::valid($request)) return $this->redirect($this->url('home.katalog'));
         $id = $request->post('id');
         $editing = is_string($id) && $id !== '';
         $book = $editing ? $this->findBook($id) : new Book();
@@ -57,7 +64,7 @@ class BookController extends BaseController
 
     public function delete(Request $request): Response
     {
-        if ($request->isPost()) {
+        if (Csrf::valid($request)) {
             $book = $this->findBook($request->post('id'));
             if ($book !== null) $book->delete();
         }

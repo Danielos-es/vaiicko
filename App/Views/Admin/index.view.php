@@ -1,16 +1,9 @@
 <?php
-
-/** @var \Framework\Support\LinkGenerator $link */
 /** @var \Framework\Auth\AppUser $user */
+/** @var \Framework\Support\LinkGenerator $link */
+$e = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 ?>
-
-<div class="container-fluid">
-    <div class="row">
-        <div class="col">
-            <div>
-                Welcome, <strong><?= e($user->getName()) ?></strong>!<br><br>
-                This part of the application is accessible only after logging in.
-            </div>
-        </div>
-    </div>
-</div>
+<h1>Administrácia Booklist</h1>
+<p class="lead">Vitajte, <?= $e($user->getName()) ?>. Tu môžete spravovať katalóg.</p>
+<p><a class="action-link primary" href="<?= $e($link->url('book.create')) ?>">Pridať knihu</a></p>
+<p><a class="action-link" href="<?= $e($link->url('author.create')) ?>">Pridať autora</a></p>

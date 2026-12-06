@@ -42,7 +42,9 @@ $e = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBS
     <h2 id="results-heading">Výsledky vyhľadávania</h2>
     <span>Nájdené knihy: <?= count($books) ?></span>
   </div>
+  <?php if (\App\Security\Access::isAdmin($user)): ?>
   <p><a class="action-link primary" href="<?= $e($link->url('book.create')) ?>">+ Pridať knihu</a></p>
+  <?php endif; ?>
   <section id="live-catalog-tools" class="live-filter-panel" aria-labelledby="live-filters-heading">
     <h3 id="live-filters-heading">Rýchly filter zobrazených kníh</h3>
     <p class="live-filter-help">Vyhľadáva a triedi knihy, ktoré sú už načítané nižšie. Hlavný formulár vyššie vyhľadáva v celej databáze.</p>
@@ -85,13 +87,16 @@ $e = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBS
           <p class="author"><?= $e($authorNames[$book->authorId] ?? 'Neznámy autor') ?></p>
           <div class="book-meta"><span class="genre-tag"><?= $e($book->genre) ?></span><span><?= $e($book->publishedYear) ?></span></div>
           <?php if ($book->description !== ''): ?><p class="book-description"><?= $e($book->description) ?></p><?php endif; ?>
+          <?php if (\App\Security\Access::isAdmin($user)): ?>
           <div class="book-actions">
             <a class="action-link" href="<?= $e($link->url('book.edit', ['id' => $book->id])) ?>">Upraviť</a>
             <form method="post" action="<?= $e($link->url('book.delete')) ?>">
+              <input type="hidden" name="csrf_token" value="<?= $e(\App\Security\Csrf::token()) ?>">
               <input type="hidden" name="id" value="<?= $e($book->id) ?>">
               <button class="delete-button" type="submit">Odstrániť</button>
             </form>
           </div>
+          <?php endif; ?>
         </div>
       </article>
     <?php endforeach; ?>

@@ -4,11 +4,18 @@ namespace App\Controllers;
 use App\Models\Author;
 use App\Models\Book;
 use Framework\Core\BaseController;
+use App\Security\Access;
+use App\Security\Csrf;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
 
 class AuthorController extends BaseController
 {
+    public function authorize(Request $request, string $action): bool
+    {
+        return $action === 'index' || Access::isAdmin($this->user);
+    }
+
     public function index(Request $request): Response
     {
         $authors = Author::getAll(null, [], 'name ASC');
@@ -33,7 +40,7 @@ class AuthorController extends BaseController
 
     public function save(Request $request): Response
     {
-        if (!$request->isPost()) return $this->redirect($this->url('author.index'));
+        if (!Csrf::valid($request)) return $this->redirect($this->url('author.index'));
         $id = $request->post('id');
         $editing = is_string($id) && $id !== '';
         $author = $editing ? $this->findAuthor($id) : new Author();
@@ -53,7 +60,7 @@ class AuthorController extends BaseController
 
     public function delete(Request $request): Response
     {
-        if ($request->isPost()) {
+        if (Csrf::valid($request)) {
             $author = $this->findAuthor($request->post('id'));
             if ($author !== null) {
                 if (Book::getCount('authorId = ?', [$author->id]) > 0) {

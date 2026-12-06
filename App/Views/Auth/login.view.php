@@ -1,40 +1,16 @@
 <?php
-
-/** @var string|null $message */
+/** @var string $message */
+/** @var string $csrfToken */
 /** @var \Framework\Support\LinkGenerator $link */
-/** @var \Framework\Support\View $view */
-
-$view->setLayout('auth');
+$e = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 ?>
-
-<div class="container">
-    <div class="row">
-        <div class="col-sm-9 col-md-7 col-lg-5 mx-auto">
-            <div class="card card-signin my-5">
-                <div class="card-body">
-                    <h5 class="card-title text-center">Username</h5>
-                    <div class="text-center text-danger mb-3">
-                        <?= e($message ?? null) ?>
-                    </div>
-                    <form class="form-signin" method="post" action="<?= $link->url("login") ?>">
-                        <div class="form-label-group mb-3">
-                            <label for="username" class="form-label">Username</label>
-                            <input name="username" type="text" id="username" class="form-control" placeholder="Username"
-                                   required autofocus>
-                        </div>
-
-                        <div class="form-label-group mb-3">
-                            <label for="password" class="form-label">Password</label>
-                            <input name="password" type="password" id="password" class="form-control"
-                                   placeholder="Password" required>
-                        </div>
-                        <div class="text-center">
-                            <button class="btn btn-primary" type="submit" name="submit">Log in
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<h1>Prihlásenie</h1>
+<p class="lead">Prihláste sa do svojho účtu Booklist.</p>
+<?php if ($message): ?><p class="form-errors" role="alert"><?= $e($message) ?></p><?php endif; ?>
+<form class="book-form" method="post" action="<?= $e($link->url('auth.login')) ?>">
+  <input type="hidden" name="csrf_token" value="<?= $e($csrfToken) ?>">
+  <div><label for="username">Prihlasovacie meno</label><input id="username" name="username" autocomplete="username" required maxlength="80"></div>
+  <div><label for="password">Heslo</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+  <button class="search-button" type="submit">Prihlásiť sa</button>
+</form>
+<p>Nemáte účet? <a href="<?= $e($link->url('auth.register')) ?>">Registrujte sa</a>.</p>

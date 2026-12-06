@@ -15,6 +15,7 @@ $e = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBS
   </div>
 <?php endif; ?>
 <form class="book-form" method="post" action="<?= $e($link->url('book.save')) ?>">
+  <input type="hidden" name="csrf_token" value="<?= $e(\App\Security\Csrf::token()) ?>">
   <?php if ($editing): ?><input type="hidden" name="id" value="<?= $e($book->id) ?>"><?php endif; ?>
   <div><label for="title">Názov knihy</label><input id="title" name="title" type="text" maxlength="200" required value="<?= $e($book->title) ?>"></div>
   <div><label for="authorId">Autor</label><select id="authorId" name="authorId" required>

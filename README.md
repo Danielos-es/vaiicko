@@ -187,3 +187,11 @@ Hlavné atribúty:
 - Rozšírené štatistiky počtu kníh a používateľských recenzií.
 - Označovanie recenzií na kontrolu administrátorom.
 - Rozšírená validácia formulárov a používateľsky prívetivejšie upozornenia.
+
+## Testovacie účty
+Na otestovanie autentifikácie a autorizácie používateľov boli nachystané dva účty:
+
+| Role | Username | Password |
+|---|---|---|
+| Administrator | `admin_demo` | `BooklistAdmin2026!` |
+| Reader | `reader_demo` | `BooklistReader2026!` |
